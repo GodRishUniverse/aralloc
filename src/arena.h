@@ -19,15 +19,15 @@ class Arena {
     public:
         Arena(size_t size, size_t alignment= 8); // 8 bytes is our default alignment
 
-        Arena(Arena&) =delete; // non-movable
-        Arena(const Arena&&) = delete; // non-copyable
+        Arena(const Arena&) =delete; // non-movable
+        Arena& operator=(const Arena&) = delete;
+
+        Arena(Arena&&) = delete; // non-copyable
+        Arena& operator=(Arena&&) = delete;
 
         size_t used();
         size_t remaining();
         size_t capacity();
 
-
         void reset();
-
-
 };

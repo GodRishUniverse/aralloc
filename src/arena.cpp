@@ -1,34 +1,33 @@
 #include "arena.h"
 #include <iostream>
-#include <cmath>
-
 
 using namespace std;
 
-template<typename T>
-void Arena<T>::allocate(size_t size, size_t alignment) {
-    this->arr= make_unique<byte[]>(ceil(size/alignment)*alignment); // padding to the closest multiple of alignment
+void Arena::allocate(size_t size, size_t alignment) {
+    this->arr= make_unique<byte[]>((size+alignment-1)/alignment*alignment); // padding to the closest multiple of alignment
 }
 
-template<typename T>
-Arena<T>::Arena(size_t size, size_t alignment): size(size), alignment(alignment){
+Arena::Arena(size_t size, size_t alignment): size(size), alignment(alignment){
     this->allocate(this->size, this->alignment);
+    this->offset = 0;
 }
 
-template<typename T>
-size_t Arena<T>::used(){
+size_t Arena::used(){
     cout << "" << endl;
     return this->offset;
 }
 
-template<typename T>
-size_t Arena<T>::remaining(){
+size_t Arena::remaining(){
     cout << "" << endl;
     return this->size- this->offset;
 }
 
-template<typename T>
-size_t Arena<T>::capacity(){
+size_t Arena::capacity(){
     cout << "" << endl;
     return this->size;
+}
+
+
+void Arena::reset(){
+    this->offset = 0;
 }

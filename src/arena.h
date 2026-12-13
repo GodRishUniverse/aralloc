@@ -7,7 +7,6 @@
 #include <memory>
 
 // Bump allocator
-template <typename T>
 class Arena {
     private:
         size_t offset;

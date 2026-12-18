@@ -10,4 +10,12 @@ int main(){
 
     cout << arena.remaining() << endl;
     cout << arena.used() << endl;
+
+    arena.reset();
+
+    arena.alloc<int>(201);
+
+
+    cout << arena.remaining() << endl;
+    cout << arena.used() << endl;
 }

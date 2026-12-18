@@ -17,10 +17,11 @@ Arena::Arena(size_t size, size_t alignment): size(size), alignment(alignment){
 void* Arena::alloc_raw(size_t bytes){
     size_t real_bytes = ((bytes+this->alignment-1)/this->alignment)*this->alignment;
     if (this->offset+real_bytes>this->size) throw bad_alloc(); // bad allocation
-    size_t local_offset = this->offset;
+    void* p = arr.get() + this->offset;
+    ASAN_UNPOISON_MEMORY_REGION(p, real_bytes); // unpoison real bytes
     this->offset+= real_bytes;
     // I need to return pointer
-    return this->arr.get()+local_offset;
+    return p;
 }
 
 size_t Arena::used(){
@@ -40,5 +41,6 @@ size_t Arena::capacity(){
 
 
 void Arena::reset(){
+    ASAN_POISON_MEMORY_REGION(this->arr.get(), this->size); // to avoid dangling pointers we tell ASAN that we have reset this memory
     this->offset = 0;
 }

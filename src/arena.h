@@ -8,6 +8,7 @@
 #include <new>
 #include <utility>
 #include <span>
+#include <sanitizer/asan_interface.h>   // provides ASAN_POISON_MEMORY_REGION etc.
 
 // Bump allocator
 class Arena {

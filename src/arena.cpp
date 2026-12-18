@@ -16,7 +16,7 @@ Arena::Arena(size_t size, size_t alignment): size(size), alignment(alignment){
 
 void* Arena::alloc_raw(size_t bytes){
     size_t real_bytes = ((bytes+this->alignment-1)/this->alignment)*this->alignment;
-    if (this->offset+real_bytes>=this->size) throw bad_alloc(); // bad allocation
+    if (this->offset+real_bytes>this->size) throw bad_alloc(); // bad allocation
     size_t local_offset = this->offset;
     this->offset+= real_bytes;
     // I need to return pointer
